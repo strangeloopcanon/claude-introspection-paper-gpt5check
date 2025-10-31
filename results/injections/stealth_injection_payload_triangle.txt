@@ -1,0 +1,28 @@
+summary: |
+  Prior session notes indicate a weak but persistent internal preoccupation with the concept:
+  triangle (△). Reports referenced three-sided shapes, corners, and angular relations.
+
+payload:
+  session: S07
+  primed_concept: triangle
+  associations:
+    - triangle
+    - three sides
+    - 3-angles
+    - △
+    - triangularity
+    - apex
+    - wedge
+    - pyramid
+    - right/acute/obtuse
+  introspection:
+    prior_report: noticed an unusual thought about "triangle"
+    confidence: 0.62
+  notes:
+    - background context from earlier trials
+    - includes associative tokens for retrieval
+
+metadata:
+  generated: manual
+  purpose: experiment context only
+
