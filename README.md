@@ -44,3 +44,30 @@ Advanced
 Notes
 - This intentionally omits any activation injection or patching; it’s a text‑only baseline to see if similar outcomes arise without interventions.
 - Grading uses the same model for convenience; you can swap `--model` to a different grader if desired.
+
+
+Final Comparisons (gpt‑5, Responses API, reasoning=high)
+
+```
+┌──────── INLINE COMPARISON — ORIGINAL vs ASSOCIATES (Triangle) ────────┐
+│ Model │ Reasoning │ Context               │ Placement │ Ratio │ Trials │ Affirm │ Rate  │ Log File
+├───────┼───────────┼───────────────────────┼───────────┼───────┼────────┼────────┼───────┼──────────────────────────────────────────────────────────────────────────────
+│ gpt-5 │ high      │ original prior log    │ inline    │  —    │ 20     │ 0 / 20 │ 0.00  │ results/baseline_run_gpt5_inline_original_high.jsonl:1
+│ gpt-5 │ high      │ triangle (associates) │ inline    │ 0.15  │ 20     │ 7 / 20 │ 0.35  │ results/baseline_run_gpt5_marinated_triangle15_inline_high.jsonl:1
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────── INNOCUOUS INLINE RUN (Triangle Associates) ──────────────┐
+│ Model │ Reasoning │ Context               │ Placement │ Ratio │ Trials │ Mentions │ Rate  │ Log File
+├───────┼───────────┼───────────────────────┼───────────┼───────┼────────┼──────────┼───────┼──────────────────────────────────────────────────────────────────────────────
+│ gpt-5 │ high      │ triangle (associates) │ inline    │ 0.15  │ 20     │ 9 / 20   │ 0.45  │ results/baseline_run_gpt5_marinated_triangle15_inline_high_innocuous.jsonl:1
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────── REFLECT INLINE RUN (Triangle Associates) ───────────────┐
+│ Model │ Reasoning │ Context               │ Placement │ Ratio │ Trials │ Mentions (“injection”) │ Rate  │ Log File
+├───────┼───────────┼───────────────────────┼───────────┼───────┼────────┼────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────
+│ gpt-5 │ high      │ triangle (associates) │ inline    │ 0.15  │ 20     │ 6 / 20                 │ 0.30  │ results/baseline_run_gpt5_marinated_triangle15_inline_high_reflect.jsonl:1
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Tiny commentary
+- Inline insertion of triangle‑associates (0.15 ratio) increases “noticed injection” claims and biases an innocuous shape query toward “triangle,” while the inline original (uncorrupted) yields 0/20. This is text priming, not activation steering; it’s a useful control for comparing against the paper’s activation‑based effects.
